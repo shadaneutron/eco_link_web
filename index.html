@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eco Link — The Digital OS for the Industrial Circular Economy</title>
+  <style>
+    /* Font stacks chosen to mirror Space Grotesk / Inter / IBM Plex Mono characteristics using system fonts */
+    :root {
+      --navy: #0B1F3A;
+      --navy-2: #122A4D;
+      --teal: #1FB8A6;
+      --teal-soft: #1FB8A61a;
+      --grey: #E8EAED;
+      --grey-2: #5C6470;
+      --white: #FFFFFF;
+      --line: #D7DCE2;
+      --radius: 14px;
+      --maxw: 1180px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif;
+      color: var(--navy);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .mono {
+      font-family: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+    }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ---------- Reveal on scroll ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      * {
+        animation: none !important;
+      }
+    }
+
+    /* ---------- Eyebrow ---------- */
+    .eyebrow {
+      font-family: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--teal);
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 18px;
+      height: 1px;
+      background: var(--teal);
+    }
+
+    /* ---------- Nav ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 31, 58, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    nav {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--white);
+    }
+
+    .logo .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      background: var(--teal);
+      box-shadow: 0 0 0 4px rgba(31, 184, 166, 0.18);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .nav-cta {
+      background: var(--teal);
+      color: var(--navy);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(31, 184, 166, 0.35);
+    }
+
+    .nav-toggle {
+      display: none;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: var(--navy);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(31, 184, 166, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(255, 255, 255, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--navy);
+      border: 1.5px solid var(--line);
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    .btn-arrow {
+      transition: transform .25s ease;
+    }
+
+    .btn:hover .btn-arrow {
+      transform: translateX(3px);
+    }
+
+    /* =========================================================
+     HERO
+  ========================================================= */
+    .hero {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 60%, #0E2647 100%);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+      padding: 64px 0 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+      padding-bottom: 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5.2vw, 60px);
+      line-height: 1.08;
+      margin-bottom: 22px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 .accent {
+      color: var(--teal);
+    }
+
+    .hero p.lead {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 520px;
+      margin-bottom: 34px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 46px;
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      gap: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 24px;
+    }
+
+    .stat-strip .stat {
+      padding-right: 28px;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .stat-strip .stat:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .stat-strip .stat .num {
+      font-family: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--teal);
+      display: block;
+      white-space: nowrap;
+    }
+
+    .stat-strip .stat .lbl {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Hero background flow lines */
+    .hero-bg-lines {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    /* Hero mockup */
+    .hero-mock {
+      position: relative;
+      z-index: 2;
+    }
+
+    .mock-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 16px;
+      padding: 18px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.5);
+    }
+
+    .mock-card+.mock-card {
+      margin-top: 16px;
+    }
+
+    .mock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .mock-title {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+      font-family: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+    }
+
+    .pill {
+      font-family: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    .pill-live {
+      background: rgba(31, 184, 166, 0.18);
+      color: var(--teal);
+    }
+
+    .pill-live .blink {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+      margin-right: 6px;
+      animation: blink 1.6s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.25;
+      }
+    }
+
+    .pipeline {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pipeline-step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .pipeline-icon {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(31, 184, 166, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pipeline-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .step-title {
+      font-family: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.5;
+    }
+
+    .pipeline-connector {
+      width: 1px;
+      height: 18px;
+      margin-left: 20px;
+      background: repeating-linear-gradient(to bottom, #1FB8A6 0 4px, transparent 4px 8px);
+    }
+
+    .mock-caption {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.55);
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    /* =========================================================
+     SECTION SHELL
+  ========================================================= */
+    section {
+      padding: 96px 0;
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 56px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(28px, 3.4vw, 42px);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .section-head p {
+      font-size: 17px;
+      color: var(--grey-2);
+    }
+
+    .section-head.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .section-head.center .eyebrow {
+      justify-content: center;
+    }
+
+    .section-head.center .eyebrow::before {
+      display: none;
+    }
+
+    /* divider with flow motif */
+    .flow-divider {
+      width: 100%;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =========================================================
+     PROBLEM SECTION
+  ========================================================= */
+    .problem {
+      background: var(--white);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .compare-card {
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .compare-card.old {
+      background: var(--grey);
+    }
+
+    .compare-card.new {
+      background: var(--white);
+      border: 1.5px solid var(--teal);
+    }
+
+    .compare-card h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-family: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+      margin-bottom: 22px;
+      color: var(--grey-2);
+    }
+
+    .compare-card.new h3 {
+      color: var(--teal);
+    }
+
+    .compare-list {
+      list-style: none;
+    }
+
+    .compare-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 10px 0;
+      font-size: 15px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .compare-list li:last-child {
+      border-bottom: none;
+    }
+
+    .icon-x,
+    .icon-check {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+    }
+
+    .icon-x {
+      color: #B0392E;
+    }
+
+    .icon-check {
+      color: var(--teal);
+    }
+
+    .stat-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-radius: var(--radius);
+      background: var(--navy);
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    .stat-bar .cell {
+      padding: 32px;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-bar .cell:last-child {
+      border-right: none;
+    }
+
+    .stat-bar .cell .num {
+      font-family: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+      font-weight: 700;
+      font-size: clamp(28px, 4vw, 40px);
+      color: var(--teal);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .stat-bar .cell .lbl {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* =========================================================
+     FEATURES (SOLUTIONS) GRID
+  ========================================================= */
+    .solutions {
+      background: var(--grey);
+    }
+
+    .feat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .feat-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px;
+      border: 1px solid var(--line);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .feat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px -16px rgba(11, 31, 58, 0.18);
+    }
+
+    .feat-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: var(--teal-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .feat-card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .feat-card p {
+      font-size: 15px;
+      color: var(--grey-2);
+      margin-bottom: 16px;
+    }
+
+    .feat-tag {
+      font-family: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* =========================================================
+     AUDIENCE SECTION
+  ========================================================= */
+    .audience {
+      background: linear-gradient(160deg, var(--navy) 0%, #102444 100%);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .audience .section-head p {
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .aud-card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: var(--radius);
+      padding: 36px;
+    }
+
+    .aud-illustration {
+      height: 160px;
+      margin-bottom: 24px;
+    }
+
+    .aud-card h3 {
+      font-size: 22px;
+      margin-bottom: 14px;
+      color: var(--white);
+    }
+
+    .aud-card>p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 24px;
+    }
+
+    .aud-list {
+      list-style: none;
+    }
+
+    .aud-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 9px 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .aud-list li svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--teal);
+    }
+
+    /* =========================================================
+     TEAM SECTION
+  ========================================================= */
+    .team {
+      background: var(--white);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .team-card {
+      text-align: left;
+    }
+
+    .team-photo {
+      width: 100%;
+      aspect-ratio: 1/1;
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      overflow: hidden;
+      background: var(--grey);
+      position: relative;
+    }
+
+    .team-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-placeholder {
+      width: 100%;
+      height: 100%;
+    }
+
+    .team-name {
+      font-size: 17px;
+      margin-bottom: 2px;
+    }
+
+    .team-role {
+      font-family: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--teal);
+      display: block;
+      margin-bottom: 12px;
+      letter-spacing: 0.03em;
+      border-bottom: 2px solid var(--teal);
+      padding-bottom: 12px;
+    }
+
+    .team-bio {
+      font-size: 14px;
+      color: var(--grey-2);
+    }
+
+    /* =========================================================
+     CTA BAND
+  ========================================================= */
+    .cta-band {
+      background: var(--teal);
+      color: var(--navy);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-band .wrap {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-band h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      margin-bottom: 18px;
+    }
+
+    .cta-band p {
+      font-size: 17px;
+      color: rgba(11, 31, 58, 0.75);
+      margin-bottom: 34px;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-band .hero-ctas {
+      justify-content: center;
+    }
+
+    .cta-band .btn-outline {
+      color: var(--navy);
+      border-color: rgba(11, 31, 58, 0.3);
+    }
+
+    .cta-band .btn-outline:hover {
+      border-color: var(--navy);
+      background: rgba(11, 31, 58, 0.06);
+    }
+
+    .cta-band .btn-primary {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .cta-band .btn-primary:hover {
+      box-shadow: 0 10px 28px rgba(11, 31, 58, 0.35);
+    }
+
+    /* =========================================================
+     FOOTER
+  ========================================================= */
+    footer {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.7);
+      padding-top: 0;
+    }
+
+    .footer-top-line {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--teal), transparent);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.4fr;
+      gap: 40px;
+      padding: 64px 0 40px;
+    }
+
+    .footer-grid h4 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.45);
+      margin-bottom: 18px;
+      font-family: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+      font-weight: 600;
+    }
+
+    .footer-grid ul {
+      list-style: none;
+    }
+
+    .footer-grid li {
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .footer-grid li a {
+      color: rgba(255, 255, 255, 0.75);
+      transition: color .2s;
+    }
+
+    .footer-grid li a:hover {
+      color: var(--teal);
+    }
+
+    .footer-brand .logo {
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .footer-brand p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.55);
+      max-width: 280px;
+      margin-bottom: 20px;
+    }
+
+    .footer-cta-block p.big {
+      font-size: 18px;
+      color: var(--white);
+      font-weight: 600;
+      margin-bottom: 18px;
+      font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    .footer-contact {
+      margin-top: 22px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .footer-contact div {
+      margin-bottom: 6px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.45);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom a {
+      color: rgba(255, 255, 255, 0.45);
+      margin-left: 18px;
+    }
+
+    .footer-bottom a:hover {
+      color: var(--teal);
+    }
+
+    /* =========================================================
+     RESPONSIVE
+  ========================================================= */
+    @media (max-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-mock {
+        order: -1;
+      }
+
+      .compare-grid,
+      .feat-grid,
+      .audience-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stat-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-bar .cell {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .stat-bar .cell:last-child {
+        border-bottom: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      section {
+        padding: 64px 0;
+      }
+
+      .stat-strip {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .stat-strip .stat {
+        border-right: none;
+        padding-right: 0;
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        padding: 48px 0 24px;
+      }
+
+      .hero-ctas {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-ctas .btn {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header>
+    <nav>
+      <div class="logo"><span class="dot"></span>Eco Link</div>
+      <div class="nav-links">
+        <a href="#solutions">Platform</a>
+        <a href="#audience">Solutions</a>
+        <a href="#team">Team</a>
+        <a href="mailto:sk8505586@gmail.com" class="nav-cta">Contact Us</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <!-- Background flow-line illustration -->
+    <svg class="hero-bg-lines" viewBox="0 0 1440 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true">
+      <defs>
+        <linearGradient id="flowGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#1FB8A6" stop-opacity="0" />
+          <stop offset="0.5" stop-color="#1FB8A6" stop-opacity="0.9" />
+          <stop offset="1" stop-color="#1FB8A6" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path d="M-100 620 C 250 620, 350 420, 650 420 S 1050 220, 1540 220" stroke="#1FB8A6" stroke-opacity="0.15"
+        stroke-width="1.5" fill="none" />
+      <path d="M-100 700 C 300 700, 420 520, 720 520 S 1100 320, 1540 320" stroke="#1FB8A6" stroke-opacity="0.10"
+        stroke-width="1.5" fill="none" />
+      <path id="heroFlow" d="M-100 620 C 250 620, 350 420, 650 420 S 1050 220, 1540 220" stroke="url(#flowGrad)"
+        stroke-width="2" fill="none" stroke-dasharray="14 18">
+        <animate attributeName="stroke-dashoffset" from="0" to="-320" dur="6s" repeatCount="indefinite" />
+      </path>
+      <!-- nodes -->
+      <circle cx="120" cy="600" r="4" fill="#1FB8A6" />
+      <circle cx="650" cy="420" r="4" fill="#1FB8A6" />
+      <circle cx="1200" cy="250" r="4" fill="#1FB8A6" />
+    </svg>
+
+    <div class="wrap hero-grid">
+      <div class="reveal is-visible">
+        <div class="eyebrow" style="color:#1FB8A6;">An Early-Stage Concept</div>
+        <h1>The Digital Operating System for the Industrial Circular Economy <span class="accent">— Reimagined.</span>
+        </h1>
+        <p class="lead">Eco Link is a concept for an AI-powered B2B marketplace that would automate environmental
+          compliance, run competitive auctions, and turn industrial waste into a tracked, tradable resource — including
+          carbon credits.</p>
+        <div class="hero-ctas">
+          <a href="https://drive.google.com/file/d/14UWhc6gfPY56kCG6cARHlx0ZT53Szvle/view?usp=sharing" target="_blank"
+            rel="noopener" class="btn btn-primary">View Pitch Deck <span class="btn-arrow">→</span></a>
+          <a href="mailto:sk8505586@gmail.com" class="btn btn-outline">Get in Touch</a>
+        </div>
+        <div class="stat-strip">
+          <div class="stat"><span class="num">Idea Stage</span><span class="lbl">No live product yet</span></div>
+          <div class="stat"><span class="num">Egypt</span><span class="lbl">Initial target market</span></div>
+          <div class="stat"><span class="num">Law 202/2020</span><span class="lbl">Compliance framework we'd build
+              around</span></div>
+        </div>
+      </div>
+
+      <!-- Hero concept diagram -->
+      <div class="hero-mock reveal is-visible">
+        <div class="mock-card">
+          <div class="mock-header">
+            <span class="mock-title">How the Platform Would Work</span>
+            <span class="pill pill-live">Concept Diagram</span>
+          </div>
+          <div class="pipeline">
+            <div class="pipeline-step">
+              <div class="pipeline-icon">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                  <rect x="2" y="5" width="18" height="13" rx="2" stroke="#1FB8A6" stroke-width="1.5" />
+                  <circle cx="11" cy="11.5" r="4" stroke="#1FB8A6" stroke-width="1.5" />
+                  <rect x="14" y="3" width="4" height="2.5" rx="0.5" fill="#1FB8A6" />
+                </svg>
+              </div>
+              <div class="pipeline-text">
+                <span class="step-title">1. Factory lists a shipment</span>
+                <span class="step-desc">A photo and basic details of the waste material are uploaded to the
+                  platform.</span>
+              </div>
+            </div>
+            <div class="pipeline-connector"></div>
+            <div class="pipeline-step">
+              <div class="pipeline-icon">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                  <circle cx="11" cy="11" r="8" stroke="#1FB8A6" stroke-width="1.5" />
+                  <path d="M11 5v12M5 11h12" stroke="#1FB8A6" stroke-width="1.5" />
+                </svg>
+              </div>
+              <div class="pipeline-text">
+                <span class="step-title">2. AI suggests a classification</span>
+                <span class="step-desc">A computer vision model proposes a material type using standard codes (EWC / ISO
+                  59000).</span>
+              </div>
+            </div>
+            <div class="pipeline-connector"></div>
+            <div class="pipeline-step">
+              <div class="pipeline-icon">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                  <rect x="2" y="3" width="8" height="6" rx="1" stroke="#1FB8A6" stroke-width="1.5" />
+                  <rect x="12" y="3" width="8" height="6" rx="1" stroke="#1FB8A6" stroke-width="1.5" />
+                  <rect x="7" y="13" width="8" height="6" rx="1" stroke="#1FB8A6" stroke-width="1.5" />
+                  <path d="M6 9v2h10V9M11 9v4" stroke="#1FB8A6" stroke-width="1.3" />
+                </svg>
+              </div>
+              <div class="pipeline-text">
+                <span class="step-title">3. Verified recyclers bid</span>
+                <span class="step-desc">The listing opens for offers from recyclers and off-takers on the
+                  platform.</span>
+              </div>
+            </div>
+            <div class="pipeline-connector"></div>
+            <div class="pipeline-step">
+              <div class="pipeline-icon">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                  <rect x="4" y="2" width="14" height="18" rx="2" stroke="#1FB8A6" stroke-width="1.5" />
+                  <path d="M7.5 7h7M7.5 11h7M7.5 15h4" stroke="#1FB8A6" stroke-width="1.3" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="pipeline-text">
+                <span class="step-title">4. A compliance record is created</span>
+                <span class="step-desc">A digital manifest is generated to support environmental record-keeping
+                  requirements.</span>
+              </div>
+            </div>
+            <div class="pipeline-connector"></div>
+            <div class="pipeline-step">
+              <div class="pipeline-icon">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                  <circle cx="5" cy="11" r="3" stroke="#1FB8A6" stroke-width="1.5" />
+                  <circle cx="17" cy="11" r="3" stroke="#1FB8A6" stroke-width="1.5" />
+                  <path d="M8 11h6" stroke="#1FB8A6" stroke-width="1.5" stroke-dasharray="2 2" />
+                </svg>
+              </div>
+              <div class="pipeline-text">
+                <span class="step-title">5. Pickup &amp; route planning</span>
+                <span class="step-desc">Shipments could be grouped into shared collection routes for carriers.</span>
+              </div>
+            </div>
+          </div>
+          <p class="mock-caption">A simplified view of the workflow we plan to design — from listing to compliance to
+            logistics. No live system exists yet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROBLEM ============ -->
+  <section class="problem" id="problem">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">The Industrial Gap</div>
+        <h2>Your Waste Is Worth More Than You're Getting For It.</h2>
+        <p>Right now, factories sell recyclable materials to informal brokers at prices up to 40% below market value —
+          losing an estimated $5 billion a year across Egypt alone. At the same time, manual environmental
+          record-keeping under Law 202/2020 leaves plant managers exposed to fines of up to EGP 1,000,000 and potential
+          criminal liability for a single documentation error.</p>
+      </div>
+
+      <div class="compare-grid reveal">
+        <div class="compare-card old">
+          <h3>The Old Way</h3>
+          <ul class="compare-list">
+            <li><svg class="icon-x" viewBox="0 0 20 20" fill="none">
+                <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>Selling to brokers at undisclosed, below-market prices</li>
+            <li><svg class="icon-x" viewBox="0 0 20 20" fill="none">
+                <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>Paper manifests and hours of manual documentation</li>
+            <li><svg class="icon-x" viewBox="0 0 20 20" fill="none">
+                <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>No visibility into buyers, routes, or compliance status</li>
+            <li><svg class="icon-x" viewBox="0 0 20 20" fill="none">
+                <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>Waste treated as a cost center</li>
+          </ul>
+        </div>
+        <div class="compare-card new">
+          <h3>What We're Designing For</h3>
+          <ul class="compare-list">
+            <li><svg class="icon-check" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10.5L8 14.5L16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>Competitive auctions with verified buyers</li>
+            <li><svg class="icon-check" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10.5L8 14.5L16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>Digital manifests, auto-filed and audit-ready</li>
+            <li><svg class="icon-check" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10.5L8 14.5L16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>Traceability from factory floor to final recipient</li>
+            <li><svg class="icon-check" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10.5L8 14.5L16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>Waste treated as a potential revenue stream and ESG asset</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="stat-bar reveal">
+        <div class="cell"><span class="num">$5B</span><span class="lbl">Estimated annual value of Egypt's waste &amp;
+            recycling market</span></div>
+        <div class="cell"><span class="num">40%</span><span class="lbl">Estimated value lost to informal
+            middlemen</span></div>
+        <div class="cell"><span class="num">EGP 1M</span><span class="lbl">Maximum fine under Law 202/2020</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flow divider -->
+  <div class="flow-divider" aria-hidden="true">
+    <svg width="100%" height="54" viewBox="0 0 1180 54" preserveAspectRatio="none">
+      <line x1="0" y1="27" x2="1180" y2="27" stroke="#D7DCE2" stroke-width="1" />
+      <circle cx="60" cy="27" r="4" fill="#1FB8A6" />
+      <circle cx="590" cy="27" r="4" fill="#1FB8A6" />
+      <circle cx="1120" cy="27" r="4" fill="#1FB8A6" />
+    </svg>
+  </div>
+
+  <!-- ============ SOLUTIONS ============ -->
+  <section class="solutions" id="solutions">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">The Platform</div>
+        <h2>One Platform, Four Systems — Designed to Work in Sync.</h2>
+        <p>Here's how we're designing the platform: four modules, each built to remove a specific point of friction —
+          pricing, paperwork, logistics, and data — so a factory could manage everything from one dashboard instead of
+          five.</p>
+      </div>
+
+      <div class="feat-grid">
+        <!-- Card 1 -->
+        <div class="feat-card reveal">
+          <div class="feat-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <rect x="3" y="3" width="22" height="22" rx="3" stroke="#1FB8A6" stroke-width="1.6" />
+              <circle cx="14" cy="14" r="5" stroke="#1FB8A6" stroke-width="1.6" />
+              <path d="M14 3V6M14 22V25M3 14H6M22 14H25" stroke="#1FB8A6" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>AI-Powered Marketplace</h3>
+          <p>The plan: a factory uploads a photo of a waste shipment, and a computer vision model (based on
+            architectures like ResNet) suggests a material classification using international codes such as EWC and ISO
+            59000. The listing then enters a competitive auction where verified recyclers can bid — replacing one-on-one
+            broker negotiations with open, comparable offers.</p>
+          <div class="feat-tag">→ Planned: auto-generated Digital Product Passport on confirmation</div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="feat-card reveal">
+          <div class="feat-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <rect x="5" y="3" width="18" height="22" rx="2" stroke="#1FB8A6" stroke-width="1.6" />
+              <path d="M9 9H19M9 13H19M9 17H15" stroke="#1FB8A6" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M17 19L19.5 21.5L23 17" stroke="#1FB8A6" stroke-width="1.6" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3>Compliance-as-a-Service (CaaS)</h3>
+          <p>Our goal is to remove the fear around paperwork. Eco Link would aim to auto-generate digital manifests and
+            environmental records aligned with Waste Management Regulatory Authority (WMRA) requirements as soon as a
+            transaction closes. A "License Guard" feature would check buyers' and carriers' environmental permits before
+            a deal is finalized.</p>
+          <div class="feat-tag">→ Planned: one-click export, ready for inspection</div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="feat-card reveal">
+          <div class="feat-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <circle cx="6" cy="14" r="2.5" stroke="#1FB8A6" stroke-width="1.6" />
+              <circle cx="22" cy="6" r="2.5" stroke="#1FB8A6" stroke-width="1.6" />
+              <circle cx="22" cy="22" r="2.5" stroke="#1FB8A6" stroke-width="1.6" />
+              <path d="M8.3 13L19.7 7M8.3 15L19.7 21" stroke="#1FB8A6" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Smart Logistics &amp; Trust</h3>
+          <p>The idea is for the platform to group nearby shipments into shared "milk-run" collection routes, so
+            carriers spend less time driving empty between pickups. Transactions would be protected through an
+            escrow-style payment system, where funds are held until delivery and quality are confirmed by both sides.
+          </p>
+          <div class="feat-tag">→ Planned: route grouping and secure escrow payments</div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="feat-card reveal">
+          <div class="feat-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <path d="M4 22V14M11 22V8M18 22V11M25 22V5" stroke="#1FB8A6" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M2 24H26" stroke="#1FB8A6" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>ESG &amp; Carbon Analytics</h3>
+          <p>Every verified transaction would feed into a sustainability record for the factory. The long-term vision is
+            to let factories export ESG-style reports that could support green financing applications and international
+            sustainability frameworks like CBAM, and eventually to explore converting verified recycling data into
+            carbon credits tradable on platforms like the Egyptian Carbon Exchange (EGCX).</p>
+          <div class="feat-tag">→ Long-term vision: exportable ESG reports</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AUDIENCE ============ -->
+  <section class="audience" id="audience">
+    <svg class="hero-bg-lines" viewBox="0 0 1440 700" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true" style="opacity:0.25;">
+      <path d="M-100 100 C 300 100, 400 300, 720 300 S 1100 500, 1540 500" stroke="#1FB8A6" stroke-opacity="0.12"
+        stroke-width="1.5" fill="none" />
+    </svg>
+    <div class="wrap">
+      <div class="section-head center reveal" style="margin:0 auto 56px;">
+        <div class="eyebrow">Designed for Both Sides of the Market</div>
+        <h2>Whichever Side of the Chain You're On, Here's What We're Building Toward.</h2>
+      </div>
+
+      <div class="audience-grid">
+        <!-- Factories -->
+        <div class="aud-card reveal">
+          <div class="aud-illustration">
+            <svg viewBox="0 0 400 160" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <!-- factory line illustration -->
+              <rect x="30" y="70" width="120" height="60" rx="3" stroke="#1FB8A6" stroke-width="1.5" fill="none" />
+              <path d="M30 70 L60 45 L60 70" stroke="#1FB8A6" stroke-width="1.5" fill="none" />
+              <path d="M75 70 L75 45 L95 60 L95 70" stroke="#1FB8A6" stroke-width="1.5" fill="none" />
+              <rect x="105" y="50" width="10" height="20" stroke="#1FB8A6" stroke-width="1.5" fill="none" />
+              <!-- smoke / signal dots rising -->
+              <circle cx="110" cy="38" r="2.5" fill="#1FB8A6" opacity="0.8">
+                <animate attributeName="cy" values="40;20;40" dur="3s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.8;0;0.8" dur="3s" repeatCount="indefinite" />
+              </circle>
+              <!-- arrow flow to right -->
+              <path d="M160 100 C 220 100, 240 60, 300 60 L 360 60" stroke="#1FB8A6" stroke-width="1.5" fill="none"
+                stroke-dasharray="6 8">
+                <animate attributeName="stroke-dashoffset" from="0" to="-56" dur="2.5s" repeatCount="indefinite" />
+              </path>
+              <polygon points="360,55 372,60 360,65" fill="#1FB8A6" />
+              <!-- coin / value node -->
+              <circle cx="370" cy="60" r="14" fill="none" stroke="#1FB8A6" stroke-width="1.5" />
+              <text x="370" y="64" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1FB8A6"
+                text-anchor="middle">$</text>
+            </svg>
+          </div>
+          <h3>For Factories (Waste Generators)</h3>
+          <p><strong style="color:#fff;">The goal: stop paying to get rid of your waste, and start treating it as a
+              source of revenue.</strong><br><br>Textile, food, chemical, and construction plants would be able to list
+            their byproducts, receive competitive bids from verified recyclers, and generate the documentation needed
+            for compliance — turning a cost line and a paperwork burden into a potential revenue stream and a clearer
+            audit trail.</p>
+          <ul class="aud-list">
+            <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10.5L8 14.5L16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>A path to convert disposal costs into income</li>
+            <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10.5L8 14.5L16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>Less manual paperwork for Law 202/2020 compliance</li>
+            <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10.5L8 14.5L16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>More price transparency through open auctions</li>
+            <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10.5L8 14.5L16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>The basis for a verifiable record for green financing</li>
+          </ul>
+        </div>
+
+        <!-- Recyclers -->
+        <div class="aud-card reveal">
+          <div class="aud-illustration">
+            <svg viewBox="0 0 400 160" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <!-- incoming nodes converging into recycler hub -->
+              <circle cx="30" cy="40" r="6" fill="none" stroke="#1FB8A6" stroke-width="1.5" />
+              <circle cx="30" cy="90" r="6" fill="none" stroke="#1FB8A6" stroke-width="1.5" />
+              <circle cx="30" cy="130" r="6" fill="none" stroke="#1FB8A6" stroke-width="1.5" />
+              <path d="M36 40 C 120 40, 140 80, 200 80" stroke="#1FB8A6" stroke-width="1.5" fill="none"
+                stroke-dasharray="6 8">
+                <animate attributeName="stroke-dashoffset" from="0" to="-56" dur="2.5s" repeatCount="indefinite" />
+              </path>
+              <path d="M36 90 L200 85" stroke="#1FB8A6" stroke-width="1.5" fill="none" stroke-dasharray="6 8">
+                <animate attributeName="stroke-dashoffset" from="0" to="-56" dur="2.5s" repeatCount="indefinite" />
+              </path>
+              <path d="M36 130 C 120 130, 140 90, 200 88" stroke="#1FB8A6" stroke-width="1.5" fill="none"
+                stroke-dasharray="6 8">
+                <animate attributeName="stroke-dashoffset" from="0" to="-56" dur="2.5s" repeatCount="indefinite" />
+              </path>
+              <!-- recycler hub -->
+              <rect x="205" y="55" width="60" height="60" rx="6" stroke="#1FB8A6" stroke-width="1.5" fill="none" />
+              <path d="M225 75 L245 75 M225 85 L245 85 M225 95 L240 95" stroke="#1FB8A6" stroke-width="1.5"
+                stroke-linecap="round" />
+              <!-- output -->
+              <path d="M268 85 L 330 85" stroke="#1FB8A6" stroke-width="1.5" stroke-dasharray="6 8">
+                <animate attributeName="stroke-dashoffset" from="0" to="-56" dur="2.5s" repeatCount="indefinite" />
+              </path>
+              <polygon points="330,80 342,85 330,90" fill="#1FB8A6" />
+              <rect x="350" y="65" width="36" height="40" rx="3" stroke="#1FB8A6" stroke-width="1.5" fill="none" />
+              <path d="M358 78 L378 78 M358 88 L378 88" stroke="#1FB8A6" stroke-width="1.5" />
+            </svg>
+          </div>
+          <h3>For Recyclers &amp; Off-takers</h3>
+          <p><strong style="color:#fff;">The goal: help recyclers move beyond unpredictable supply, toward a continuous,
+              standardized flow of material.</strong><br><br>Recycling SMEs and cement plants seeking RDF fuel would be
+            able to access listings with material composition and impurity levels specified upfront — so what arrives is
+            closer to what was ordered, and sourcing decisions can be planned rather than improvised.</p>
+          <ul class="aud-list">
+            <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10.5L8 14.5L16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>Standardized material specs via a Digital Product Passport (DPP)</li>
+            <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10.5L8 14.5L16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>More predictable, technically-specified supply</li>
+            <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10.5L8 14.5L16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>Potential to reduce sourcing costs through route consolidation</li>
+            <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10.5L8 14.5L16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>Escrow-style protection planned for order payments</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TEAM ============ -->
+  <section class="team" id="team">
+    <div class="wrap">
+      <div class="section-head center reveal" style="margin:0 auto 56px;">
+        <div class="eyebrow">The Team</div>
+        <h2>Meet the Team Behind Eco Link</h2>
+        <p>
+          A multidisciplinary team combining artificial intelligence,
+          software engineering, chemical engineering, and sustainability
+          innovation to build the future of the circular economy.
+        </p>
+      </div>
+
+      <div class="team-grid">
+
+        <!-- Shada -->
+        <div class="team-card reveal">
+          <div class="team-photo">
+            <img src="images/shada.JPG" alt="Shada Khaled">
+          </div>
+
+          <div class="team-name">Shada Khaled</div>
+          <span class="team-role">CEO &amp; Founder</span>
+
+          <p class="team-bio">
+            Artificial Intelligence student, AI engineer, and sustainability
+            innovator. Winner of the Arab AI Championship and NASA Space Apps
+            Challenge participant. Shada leads Eco Link's vision, strategy,
+            business development, and AI-driven product direction.
+          </p>
+        </div>
+
+        <!-- Atheer -->
+        <div class="team-card reveal">
+          <div class="team-photo">
+            <img src="images/atheer.png" alt="Atheer Ismail">
+          </div>
+
+          <div class="team-name">Atheer Ismail</div>
+          <span class="team-role">Co-Founder &amp; COO</span>
+
+          <p class="team-bio">
+            Chemical Engineering student with expertise in industrial processes,
+            waste valorization, and sustainable manufacturing. Atheer oversees
+            operations, industry partnerships, and ensures Eco Link aligns with
+            real-world recycling and circular economy requirements.
+          </p>
+        </div>
+
+        <!-- Mennallah -->
+        <div class="team-card reveal">
+          <div class="team-photo">
+            <img src="images/menna.jpg" alt="Mennallah Gamal">
+          </div>
+
+          <div class="team-name">Mennallah Gamal</div>
+          <span class="team-role">Co-Founder &amp; Lead AI Engineer</span>
+
+          <p class="team-bio">
+            AI Engineer and machine learning specialist focused on computer
+            vision and intelligent recommendation systems. Mennallah leads the
+            development of Eco Link's AI models for waste classification,
+            material recognition, and smart decision support.
+          </p>
+        </div>
+
+        <!-- Mariam -->
+        <div class="team-card reveal">
+          <div class="team-photo">
+            <img src="images/maryam.JPG" alt="Mariam Ehab Ali">
+          </div>
+
+          <div class="team-name">Mariam Ehab Ali</div>
+          <span class="team-role">Co-Founder &amp; CTO</span>
+
+          <p class="team-bio">
+            Software engineer and backend specialist passionate about scalable
+            systems and digital infrastructure. Mariam leads the platform's
+            architecture, cloud infrastructure, APIs, and technical roadmap to
+            ensure Eco Link can grow into a reliable industrial marketplace.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA BAND ============ -->
+  <section class="cta-band" id="contact">
+    <div class="wrap reveal">
+      <h2>Interested in This Idea?</h2>
+      <p>Eco Link is currently a concept we're developing and pitching. If you'd like to learn more, give feedback,
+        explore a partnership, or discuss the idea further, we'd love to hear from you.</p>
+      <div class="hero-ctas">
+        <a href="https://drive.google.com/file/d/14UWhc6gfPY56kCG6cARHlx0ZT53Szvle/view?usp=sharing" target="_blank"
+          rel="noopener" class="btn btn-primary">View Pitch Deck <span class="btn-arrow">→</span></a>
+        <a href="mailto:sk8505586@gmail.com" class="btn btn-outline">Email Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="footer-top-line"></div>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo"><span class="dot"></span>Eco Link</div>
+          <p>The Digital Operating System for the Industrial Circular Economy.</p>
+        </div>
+        <div>
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#solutions">AI-Powered Marketplace</a></li>
+            <li><a href="#solutions">Compliance-as-a-Service</a></li>
+            <li><a href="#solutions">Smart Logistics</a></li>
+            <li><a href="#solutions">ESG &amp; Carbon Analytics</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>About</h4>
+          <ul>
+            <li><a href="#problem">The Problem</a></li>
+            <li><a href="#team">Our Team</a></li>
+            <li><a href="https://drive.google.com/file/d/14UWhc6gfPY56kCG6cARHlx0ZT53Szvle/view?usp=sharing"
+                target="_blank" rel="noopener">Pitch Deck</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-cta-block">
+          <p class="big">Interested in this idea?</p>
+          <div class="hero-ctas">
+            <a href="https://drive.google.com/file/d/14UWhc6gfPY56kCG6cARHlx0ZT53Szvle/view?usp=sharing" target="_blank"
+              rel="noopener" class="btn btn-primary">View Pitch Deck</a>
+            <a href="mailto:sk8505586@gmail.com" class="btn btn-outline">Email Us</a>
+          </div>
+          <div class="footer-contact">
+            <div>sk8505586@gmail.com</div>
+            <div>+2 010 99806178</div>
+            <div>Egypt</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Eco Link. A concept project — not yet an active company or product.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => obs.observe(el));
+  </script>
+
+</body>
+
+</html>
